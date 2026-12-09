@@ -1427,6 +1427,12 @@ main .pill .ko{color:rgba(255,255,255,.9)}
   #global .fm{grid-template-areas:"l" "v" "s";gap:40px}
   #global .fm__l{grid-area:l}#global .fm__r{grid-area:v}#global .fm .gstats{grid-area:s;margin-top:0}
 }
+
+/* ---------- Language toggle (KO ⇄ EN) ---------- */
+a.lang{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background-image:none;line-height:1.2;white-space:nowrap;transition:border-color var(--ease),color var(--ease)}
+a.lang svg.i{width:16px;height:16px;color:var(--c-slate);transition:color var(--ease)}
+a.lang:hover,a.lang:focus-visible{border-color:var(--c-purple);color:var(--c-purple)}
+a.lang:hover svg.i,a.lang:focus-visible svg.i{color:var(--c-purple)}
 </style>
 </head>
 <body>
@@ -1475,12 +1481,11 @@ main .pill .ko{color:rgba(255,255,255,.9)}
   <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
 </svg>
 
-<div class="review-bar"><b>내부 검토용 초안</b> · 점선 표시(<span style="border:1px dashed #fff;border-radius:999px;padding:0 8px">확인 필요</span>)는 가안 카피 또는 확인이 필요한 정보입니다.</div>
 
 <header class="header">
   <div class="container header__in">
     <a href="#top" class="brand" aria-label="CiC 홈"><svg class="logo" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 318"><path fill-rule="evenodd" d="M331.5 316.6C325.1 313.8 325.5 321.2 325.2 214.2C324.9 105.8 324.5 113.1 331.7 111.0C334.2 110.3 344.5 110.0 361.3 110.2L387.2 110.5L389.6 113.3L392.0 116.1L392.0 212.5C392.0 271.3 391.6 309.8 391.0 311.4C390.5 312.8 388.9 314.7 387.3 315.7C384.9 317.3 381.7 317.5 359.5 317.7C340.3 317.9 333.8 317.7 331.5 316.6ZM144.0 315.0C134.0 313.2 114.6 308.7 109.5 307.1C102.7 304.9 84.5 296.9 81.1 294.6C79.1 293.2 75.7 291.1 73.5 289.8C52.4 277.8 29.6 254.3 19.0 233.6C17.0 229.7 14.4 224.7 13.2 222.5C9.6 215.7 3.9 201.8 2.4 196.0C0.2 187.6 0.2 126.3 2.4 118.7C4.5 111.4 13.3 90.8 15.8 87.3C16.8 85.8 19.0 82.1 20.4 79.2C27.0 66.2 55.4 36.5 67.0 30.5C68.9 29.5 73.1 27.0 76.2 24.8C79.3 22.7 83.2 20.5 84.7 19.9C86.2 19.4 90.2 17.5 93.5 15.8C99.7 12.6 110.1 9.2 130.0 3.9L141.5 0.8L169.5 0.9C193.7 0.9 198.4 1.2 204.5 2.8C211.5 4.7 226.1 8.8 235.6 11.5C241.0 13.1 244.2 15.8 245.9 20.3C246.6 22.1 247.0 36.1 247.0 59.4C247.0 106.1 248.1 104.5 225.7 89.9C214.1 82.5 212.3 81.7 201.4 78.9C194.8 77.2 187.9 75.4 186.0 75.0C178.6 73.0 167.2 73.9 151.6 77.6C138.0 80.7 135.5 81.7 127.0 86.8C114.6 94.1 103.4 104.9 97.0 115.5C90.8 125.7 90.2 127.3 87.9 139.5C86.9 145.0 85.6 151.5 85.1 154.0C84.1 159.1 84.7 163.5 88.5 179.5C94.2 203.0 110.2 222.1 133.6 233.3C150.0 241.1 168.5 243.5 189.8 240.6C199.6 239.3 202.7 238.4 212.3 233.9C218.5 231.1 226.1 226.8 229.3 224.4C232.5 222.0 237.0 219.5 239.2 218.8C243.0 217.7 243.4 217.8 245.1 219.9C246.9 222.0 247.0 224.6 247.2 254.4C247.3 272.0 247.3 288.5 247.2 290.9C246.7 301.0 238.1 306.1 214.5 310.4C206.2 311.9 195.8 314.0 191.3 315.1C180.4 317.6 157.6 317.6 144.0 315.0ZM608.8 314.9C605.1 313.9 595.8 311.9 588.3 310.5C577.8 308.6 572.6 307.0 566.5 304.1C562.1 302.0 556.9 299.8 555.0 299.1C550.3 297.6 536.1 289.3 528.0 283.3C524.4 280.7 515.6 272.6 508.4 265.4C493.7 250.8 486.4 240.7 477.2 222.3C472.3 212.5 470.6 207.6 467.1 193.3L462.8 176.2L463.2 153.8L463.7 131.5L468.3 115.9C473.0 100.1 479.5 86.2 486.9 76.0C488.6 73.5 492.8 67.7 496.2 63.0C504.3 51.6 519.3 38.0 532.5 30.0C534.7 28.7 537.7 26.6 539.2 25.4C540.7 24.2 543.9 22.3 546.2 21.3C548.6 20.3 553.7 17.8 557.7 15.8C561.7 13.7 569.8 10.7 575.7 9.1C581.6 7.5 588.1 5.4 590.1 4.6C596.7 1.8 607.2 0.9 633.0 0.8C660.5 0.7 665.6 1.3 680.5 6.0C685.5 7.6 692.6 9.6 696.4 10.5C709.4 13.4 709.0 11.9 709.2 56.7C709.3 77.0 709.0 94.5 708.6 95.8C708.2 97.0 707.0 98.5 705.9 99.0C703.6 100.3 701.5 99.3 696.2 94.6C691.8 90.8 675.9 81.7 671.0 80.2C669.1 79.6 661.6 77.9 654.5 76.5C643.7 74.2 640.1 73.9 633.1 74.4C620.9 75.3 601.7 80.4 595.0 84.4C592.0 86.3 588.0 88.5 586.1 89.5C577.6 93.8 564.5 109.1 557.7 122.6C551.0 135.9 549.8 141.0 549.7 156.3C549.7 171.2 550.9 179.2 554.5 186.5C555.8 189.2 558.2 194.4 559.8 198.0C562.1 203.3 564.7 206.6 573.7 215.6C584.2 226.0 585.5 227.0 597.2 232.8C608.2 238.2 610.7 239.0 620.3 240.4C633.6 242.4 642.5 242.4 655.5 240.5C664.2 239.3 667.0 238.4 677.0 233.4C683.3 230.2 691.3 225.4 694.8 222.8C701.9 217.4 705.2 216.8 707.6 220.5C709.0 222.7 709.2 227.5 709.2 259.4C709.3 293.4 709.1 296.1 707.4 299.1C704.9 303.4 698.6 306.5 688.0 308.5C683.3 309.4 674.5 311.2 668.5 312.5C651.2 316.3 645.5 317.0 630.0 316.9C618.9 316.9 613.9 316.4 608.8 314.9ZM355.0 82.0C339.2 81.7 330.8 81.1 329.4 80.3C325.8 78.2 325.0 73.8 325.0 54.4C325.0 38.8 324.7 35.5 323.1 31.8C318.5 21.1 319.8 13.2 326.4 11.0C330.4 9.7 333.8 10.2 341.8 13.1C346.3 14.7 349.8 15.0 365.8 15.0C382.6 15.0 384.8 15.2 387.7 17.0C390.0 18.3 391.0 19.9 391.4 22.2C392.4 28.7 392.7 76.5 391.7 78.7C390.6 81.3 386.0 83.1 381.6 82.8C379.9 82.7 367.9 82.3 355.0 82.0Z"/></svg></a>
-    <select class="lang" aria-label="언어 선택"><option>한국어</option><option>English</option></select>
+    <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="View this page in English"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>English</a>
   </div>
 </header>
 
@@ -1537,7 +1542,7 @@ main .pill .ko{color:rgba(255,255,255,.9)}
             <div class="cur"><span class="cur__tag">검색이력 분석</span><img src="media/forme-cur1.jpg" alt="SVP 승격입문 과정 사후학습 추천 위젯" loading="lazy"></div>
             <div class="cur"><span class="cur__tag">학습이력 분석</span><img src="media/forme-cur2.jpg" alt="최근 3개월 학습이력 기반 연관 추천 과정 위젯" loading="lazy"></div>
             <div class="cur"><span class="cur__tag">관심사 맞춤 추천</span><img src="media/forme-cur3.jpg" alt="서베이 관심사 기반 맞춤 콘텐츠 위젯" loading="lazy"></div>
-            <div class="cur"><span class="cur__tag">커리어 스킬 기반</span><img src="media/forme-cur4.jpg" alt="커리어 스킬 추천 위젯" loading="lazy"></div>
+            <div class="cur"><span class="cur__tag">직무 맞춤 추천</span><img src="media/forme-cur4.jpg" alt="커리어 스킬 추천 위젯" loading="lazy"></div>
           </figure>
           <div class="fx__txt"><h4>다양한 관점의 큐레이션</h4><p class="fx__lines"><span>AI가 수강 이력·관심사·직무를 분석해</span> <span>나에게 필요한 학습을 주제별로 추천해요.</span></p></div>
         </div>
@@ -1870,7 +1875,6 @@ main .pill .ko{color:rgba(255,255,255,.9)}
 </main>
 
 
-<button class="review-toggle" type="button" id="reviewToggle">검토 표시 숨기기</button>
 <a href="#top" class="totop" aria-label="맨 위로"><svg class="i"><use href="#i-up"/></svg></a>
 
 
@@ -1945,9 +1949,6 @@ document.querySelectorAll('[data-badges] .badge:not(.off)').forEach(function(b){
 // For Me video: play when visible
 document.querySelectorAll('.vframe video').forEach(function(v){
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}})},{threshold:.3}).observe(v)}});
-// Review marks toggle
-var rt=document.getElementById('reviewToggle');
-rt.addEventListener('click',function(){var h=document.body.classList.toggle('hide-review');rt.textContent=h?'검토 표시 보기':'검토 표시 숨기기'});
 // Back to top + active nav
 var topBtn=document.querySelector('.totop'), links=document.querySelectorAll('.sidenav a'), side=document.querySelector('.sidenav'), hero=document.querySelector('.hero'), secs=['forme','aisearch','explore','feed','global'].map(function(id){return document.getElementById(id)});
 window.addEventListener('scroll',function(){
